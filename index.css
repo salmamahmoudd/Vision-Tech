@@ -2,17 +2,17 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Arial', sans-serif;
 }
 
 body{
-    height: 100vh;
-    overflow: hidden;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Poppins', sans-serif;
 }
 
 .container{
     position: relative;
-    height: 100%;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -21,20 +21,19 @@ body{
     text-align: center;
     padding: 20px;
     background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.85)),
-    url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80");
+    url("https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80");
     background-size: cover;
     background-position: center;
+    background-repeat: no-repeat;
 }
 
 .container::before{
     content: "";
     position: absolute;
-    width: 200%;
-    height: 200%;
+    inset: 0;
     background: radial-gradient(circle, rgba(255,123,0,0.15), transparent 60%);
     animation: moveGlow 12s linear infinite;
     pointer-events: none;
-    z-index: 1;
 }
 
 @keyframes moveGlow{
@@ -49,12 +48,9 @@ body{
     font-size: 28px;
     font-weight: bold;
     letter-spacing: 2px;
-    z-index: 2;
 }
 
 .content{
-    position: relative;
-    z-index: 2;
     animation: fadeUp 1.2s ease;
 }
 
@@ -112,10 +108,7 @@ body{
     color: white;
     cursor: pointer;
     font-weight: bold;
-    letter-spacing: 0.5px;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
+    transition: 0.3s;
 }
 
 .subscribe button:hover{
@@ -127,33 +120,21 @@ body{
     transform: scale(0.96);
 }
 
-.subscribe button::before{
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: rgba(255,255,255,0.25);
-    transform: skewX(-20deg);
-    transition: 0.5s;
-}
-
-.subscribe button:hover::before{
-    left: 120%;
-}
-
 #message{
     margin-top: 15px;
     font-size: 16px;
     min-height: 20px;
 }
 
-@media (max-width: 600px){
+@media (max-width: 480px){
+    .content h2{
+        font-size: 22px;
+    }
+}
 
+@media (max-width: 600px){
     .content h2{
         font-size: 26px;
-        line-height: 1.4;
     }
 
     .subscribe{
@@ -167,5 +148,27 @@ body{
 
     .logo{
         font-size: 20px;
+    }
+}
+
+@media (max-width: 768px){
+    .content h2{
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 992px){
+    .content h2{
+        font-size: 38px;
+    }
+}
+
+@media (min-width: 1200px){
+    .content h2{
+        font-size: 56px;
+    }
+
+    .subscribe input{
+        width: 300px;
     }
 }

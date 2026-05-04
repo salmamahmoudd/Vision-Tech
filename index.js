@@ -18,3 +18,8 @@
         document.getElementById("email").value = "";
       }
     }
+    document.getElementById("email").addEventListener("keypress", function(e){
+    if(e.key === "Enter"){
+        subscribe();
+    }
+});
